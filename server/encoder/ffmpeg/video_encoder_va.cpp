@@ -258,6 +258,8 @@ video_encoder_va::video_encoder_va(wivrn_vk_bundle & vk,
 	encoder_ctx->color_primaries = AVCOL_PRI_BT709;
 	encoder_ctx->max_b_frames = 0;
 	encoder_ctx->bit_rate = settings.bitrate;
+	encoder_ctx->rc_max_rate = settings.bitrate;
+	encoder_ctx->rc_min_rate = settings.bitrate;
 	encoder_ctx->gop_size = std::numeric_limits<decltype(encoder_ctx->gop_size)>::max();
 	encoder_ctx->hw_frames_ctx = av_buffer_ref(vaapi_frame_ctx.get());
 
